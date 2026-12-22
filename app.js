@@ -109,14 +109,22 @@
     const photo = $('#detail-photo');
     const placeholder = $('.detail-placeholder');
     media.hidden = !data.selection;
-    const isPatrol = data.selection === 'Mobile patrols';
-    photo.hidden = !isPatrol;
-    placeholder.hidden = isPatrol;
-    if (isPatrol) {
-      photo.src = './assets/photos/mobile-patrol-1280.webp';
-      photo.alt = 'Security officer using a radio beside a VINEWORLD Security Services mobile patrol vehicle.';
+    const servicePhotos = {
+      'Mobile patrols': { name: 'mobile-patrol', alt: 'Security officer using a radio beside a VINEWORLD Security Services mobile patrol vehicle.' },
+      'Executive protection': { name: 'executive-protection', alt: 'Executive protection team in business attire beside a black vehicle outside a modern building.' }
+    };
+    const servicePhoto = servicePhotos[data.selection];
+    photo.hidden = !servicePhoto;
+    placeholder.hidden = Boolean(servicePhoto);
+    if (servicePhoto) {
+      photo.src = `./assets/photos/${servicePhoto.name}-1280.webp`;
+      photo.srcset = `./assets/photos/${servicePhoto.name}-800.webp 800w, ./assets/photos/${servicePhoto.name}-1280.webp 1280w`;
+      photo.sizes = '(max-width: 800px) 90vw, 640px';
+      photo.alt = servicePhoto.alt;
     } else {
       photo.removeAttribute('src');
+      photo.removeAttribute('srcset');
+      photo.removeAttribute('sizes');
       const label = data.selection || 'Service image';
       $('.placeholder-label', placeholder).textContent = label;
       placeholder.setAttribute('aria-label', `${label}: photograph to follow`);
