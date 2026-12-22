@@ -153,7 +153,7 @@
     commercial: { kicker: 'A place to work. A place to belong.', title: ['Welcoming spaces.', 'Watchful protection.'], description: 'Security for offices, business parks and residential communities. Professional officers who protect property while supporting tenants, residents and visitors.', cta: 'Discuss your property', selection: 'Commercial & residential', label: 'EVERYDAY PEACE OF MIND', path: 'M20 85V20h40v65M60 40h20v45M12 85h76M30 30h20M30 45h20M30 60h20M35 85V70h10v15M68 50h4m-4 15h4' },
     retail: { kicker: 'Confidence in every interaction', title: ['Protect your business.', 'Welcome your guests.'], description: 'A professional, approachable presence for shops, luxury retail and hospitality. Asset protection and access control that respect the experience you create.', cta: 'Discuss your business', selection: 'Retail & hospitality', label: 'SERVICE MEETS SECURITY', path: 'M20 35h60v50H20ZM35 35V25a15 15 0 0 1 30 0v10M20 48h60M42 85V65h16v20' },
     logistics: { kicker: 'Keep your operation moving', title: ['Critical assets.', 'Considered protection.'], description: 'Site security for warehouses, ports, data centers, manufacturing and energy facilities. Control access, monitor perimeters and support operational continuity.', cta: 'Discuss your operation', selection: 'Logistics & infrastructure', label: 'CONNECTED OPERATIONS', path: 'm15 30 35-20 35 20v40L50 90 15 70ZM15 30l35 20 35-20M50 50v40M32 20l35 20v20' },
-    education: { kicker: 'Room to learn and thrive', title: ['Safer campuses.', 'Stronger communities.'], description: 'An attentive, approachable presence for schools and educational facilities. Visitor management, campus patrols and event support aligned with your community.', cta: 'Discuss your campus', selection: 'Education', label: 'PROTECTING POSSIBILITY', path: 'm10 35 40-20 40 20-40 20ZM25 44v25q25 20 50 0V44M90 35v38M85 80h10' },
+    education: { photo: { name: 'education', alt: 'Security officers speaking with a staff member outside an educational campus building.' }, kicker: 'Room to learn and thrive', title: ['Safer campuses.', 'Stronger communities.'], description: 'An attentive, approachable presence for schools and educational facilities. Visitor management, campus patrols and event support aligned with your community.', cta: 'Discuss your campus', selection: 'Education', label: 'PROTECTING POSSIBILITY', path: 'm10 35 40-20 40 20-40 20ZM25 44v25q25 20 50 0V44M90 35v38M85 80h10' },
     government: { kicker: 'A responsibility we understand', title: ['Public trust.', 'Professional standards.'], description: 'Security support for public facilities and financial institutions. Thoughtful access control, visible deterrence and coverage shaped around your operational requirements.', cta: 'Discuss your requirements', selection: 'Government & financial', label: 'ACCOUNTABILITY IN ACTION', path: 'm10 30 40-20 40 20ZM20 35v40m20-40v40m20-40v40m20-40v40M10 80h80M5 90h90' }
   };
   const tabs = $$('[data-industry]');
@@ -167,6 +167,20 @@
     title.replaceChildren(document.createTextNode(data.title[0]), document.createElement('br'), document.createTextNode(data.title[1]));
     $('#industry-description').textContent = data.description;
     const placeholder = $('.industry-placeholder');
+    const photo = $('#industry-image');
+    photo.hidden = !data.photo;
+    placeholder.hidden = Boolean(data.photo);
+    if (data.photo) {
+      photo.src = `./assets/photos/${data.photo.name}-1280.webp`;
+      photo.srcset = `./assets/photos/${data.photo.name}-800.webp 800w, ./assets/photos/${data.photo.name}-1280.webp 1280w`;
+      photo.sizes = '(max-width: 800px) 90vw, 52vw';
+      photo.alt = data.photo.alt;
+    } else {
+      photo.removeAttribute('src');
+      photo.removeAttribute('srcset');
+      photo.removeAttribute('sizes');
+      photo.alt = '';
+    }
     $('.placeholder-label', placeholder).textContent = data.selection;
     placeholder.setAttribute('aria-label', `${data.selection}: photograph to follow`);
     const cta = $('#industry-cta');

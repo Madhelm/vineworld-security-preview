@@ -54,10 +54,15 @@ dialog{width:min(610px,calc(100vw - 32px));max-height:calc(100svh - 48px);border
 .hero-description{font-size:14px;max-width:400px}
 .hero-description br{display:none}
 .hero-actions{flex-wrap:wrap;gap:16px 24px}
-.hero-photo{position:relative;inset:auto;grid-column:2;grid-row:1;aspect-ratio:3/2;width:100%;height:auto;border-radius:5px;overflow:hidden}
+.hero-photo{position:relative;inset:auto;grid-column:2;grid-row:1;aspect-ratio:3/2;width:100%;height:auto;border-radius:0;overflow:hidden}
 .hero-photo picture,.hero-photo img{width:100%;height:100%}
 .hero-photo img{object-fit:cover;object-position:center;filter:none;transform:none}
-.hero-photo::after{background:linear-gradient(0deg,#101310ba,transparent 32%)}
+/* Fade the photo into the page while keeping the team's faces unobscured. */
+.hero-photo::after{background:
+  linear-gradient(90deg,var(--bg),#101310b3 3%,#10131033 10%,transparent 18%),
+  linear-gradient(270deg,var(--bg),#10131080 2%,transparent 10%),
+  linear-gradient(180deg,var(--bg),#10131080 3%,transparent 15%),
+  linear-gradient(0deg,var(--bg),#101310b3 5%,transparent 26%)}
 .hero-photo-caption{right:22px;bottom:22px;gap:5px}
 .hero-photo-caption .eyebrow{font-size:8px}
 .hero-photo-caption>span:last-child{font-size:13px}
@@ -72,7 +77,8 @@ dialog{width:min(610px,calc(100vw - 32px));max-height:calc(100svh - 48px);border
 .placeholder-label{font-size:clamp(18px,2vw,26px);line-height:1.2;letter-spacing:-.035em}
 .placeholder-note{font:9px/1.6 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#6a7b60}
 .industry-panel{display:block;min-height:0;padding:0}
-.industry-photo{aspect-ratio:16/9;overflow:hidden}
+.industry-photo{aspect-ratio:3/2;overflow:hidden}
+.industry-photo>img{display:block;width:100%;height:100%;object-fit:cover}
 .industry-photo>.photo-placeholder{height:100%;min-height:0;background:#c6d0ba}
 .industry-copy{padding:32px}
 .industry-copy h3{margin-top:14px}
