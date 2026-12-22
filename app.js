@@ -110,6 +110,7 @@
     const placeholder = $('.detail-placeholder');
     media.hidden = !data.selection;
     const servicePhotos = {
+      'On-site security': { name: 'on-site-security', alt: 'On-site security team reviewing a clipboard together outside a building entrance.' },
       'Mobile patrols': { name: 'mobile-patrol', alt: 'Security officer using a radio beside a VINEWORLD Security Services mobile patrol vehicle.' },
       'Executive protection': { name: 'executive-protection', alt: 'Executive protection team in business attire beside a black vehicle outside a modern building.' }
     };
