@@ -37,3 +37,10 @@ dialog{width:min(610px,calc(100vw - 32px));max-height:calc(100svh - 48px);border
   dialog{max-height:calc(100dvh - 32px);overscroll-behavior:contain}
   .footer-connect>a,.footer-links>a,.footer-links>button{min-height:44px;display:flex;align-items:center}
 }
+
+/* The sketch-derived winged V keeps its broad aspect ratio in every lockup. */
+.brand{gap:14px;flex-shrink:0}
+.brand>svg{width:70px;height:30px;flex-shrink:0;overflow:visible;transform:translateY(3px)}
+@media(max-width:800px){.brand{gap:12px}.brand>svg{width:62px;height:27px;transform:translateY(2px)}}
+@media(max-width:480px){.brand{gap:10px}.brand>svg{width:54px;height:24px}}
+@media(max-width:360px){.brand{gap:9px}.brand>svg{width:48px;height:22px}.brand strong{font-size:15px}}
