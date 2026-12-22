@@ -111,7 +111,7 @@
     media.hidden = !data.selection;
     const servicePhotos = {
       'On-site security': { name: 'on-site-security', alt: 'On-site security team reviewing a clipboard together outside a building entrance.' },
-      'Mobile patrols': { name: 'mobile-patrol', alt: 'Security officer using a radio beside a VINEWORLD Security Services mobile patrol vehicle.' },
+      'Mobile patrols': { name: 'mobile-patrol-cropped', alt: 'Security officer using a radio beside a VINEWORLD Security Services mobile patrol vehicle.' },
       'Executive protection': { name: 'executive-protection', alt: 'Executive protection team in business attire beside a black vehicle outside a modern building.' }
     };
     const servicePhoto = servicePhotos[data.selection];
@@ -149,7 +149,7 @@
   $$('[data-consult]').forEach(button => button.addEventListener('click', () => openConsult(button.dataset.consult, button)));
 
   const industries = {
-    healthcare: { kicker: 'A safer space for care', title: ['Protecting people.', 'Supporting healing.'], description: 'A calm, compassionate presence for patients, visitors and staff. Access control, de-escalation and security support that respects the care environment.', cta: 'Discuss your facility', selection: 'Healthcare', label: 'PEOPLE AT THE CENTER', path: 'M40 15h20v25h25v20H60v25H40V60H15V40h25Z' },
+    healthcare: { photo: { name: 'healthcare', width: 480, alt: 'Two security officers in blue shirts and security vests at a hospital entrance.' }, kicker: 'A safer space for care', title: ['Protecting people.', 'Supporting healing.'], description: 'A calm, compassionate presence for patients, visitors and staff. Access control, de-escalation and security support that respects the care environment.', cta: 'Discuss your facility', selection: 'Healthcare', label: 'PEOPLE AT THE CENTER', path: 'M40 15h20v25h25v20H60v25H40V60H15V40h25Z' },
     commercial: { kicker: 'A place to work. A place to belong.', title: ['Welcoming spaces.', 'Watchful protection.'], description: 'Security for offices, business parks and residential communities. Professional officers who protect property while supporting tenants, residents and visitors.', cta: 'Discuss your property', selection: 'Commercial & residential', label: 'EVERYDAY PEACE OF MIND', path: 'M20 85V20h40v65M60 40h20v45M12 85h76M30 30h20M30 45h20M30 60h20M35 85V70h10v15M68 50h4m-4 15h4' },
     retail: { kicker: 'Confidence in every interaction', title: ['Protect your business.', 'Welcome your guests.'], description: 'A professional, approachable presence for shops, luxury retail and hospitality. Asset protection and access control that respect the experience you create.', cta: 'Discuss your business', selection: 'Retail & hospitality', label: 'SERVICE MEETS SECURITY', path: 'M20 35h60v50H20ZM35 35V25a15 15 0 0 1 30 0v10M20 48h60M42 85V65h16v20' },
     logistics: { kicker: 'Keep your operation moving', title: ['Critical assets.', 'Considered protection.'], description: 'Site security for warehouses, ports, data centers, manufacturing and energy facilities. Control access, monitor perimeters and support operational continuity.', cta: 'Discuss your operation', selection: 'Logistics & infrastructure', label: 'CONNECTED OPERATIONS', path: 'm15 30 35-20 35 20v40L50 90 15 70ZM15 30l35 20 35-20M50 50v40M32 20l35 20v20' },
@@ -171,9 +171,14 @@
     photo.hidden = !data.photo;
     placeholder.hidden = Boolean(data.photo);
     if (data.photo) {
-      photo.src = `./assets/photos/${data.photo.name}-1280.webp`;
-      photo.srcset = `./assets/photos/${data.photo.name}-800.webp 800w, ./assets/photos/${data.photo.name}-1280.webp 1280w`;
-      photo.sizes = '(max-width: 800px) 90vw, 52vw';
+      photo.src = `./assets/photos/${data.photo.name}-${data.photo.width || 1280}.webp`;
+      if (data.photo.width) {
+        photo.removeAttribute('srcset');
+        photo.removeAttribute('sizes');
+      } else {
+        photo.srcset = `./assets/photos/${data.photo.name}-800.webp 800w, ./assets/photos/${data.photo.name}-1280.webp 1280w`;
+        photo.sizes = '(max-width: 800px) 90vw, 52vw';
+      }
       photo.alt = data.photo.alt;
     } else {
       photo.removeAttribute('src');

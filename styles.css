@@ -48,22 +48,21 @@ dialog{width:min(610px,calc(100vw - 32px));max-height:calc(100svh - 48px);border
 /* Client review: a clearer full name, real photography and company purpose. */
 .brand>span{gap:5px}
 .brand>span>span{font-size:14px;font-weight:700;letter-spacing:0;line-height:1.2;color:var(--text);text-transform:none}
-.hero{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:42px;padding:70px var(--gutter) 110px;height:auto;min-height:660px;max-height:none;overflow:hidden}
-.hero-content{grid-column:1;grid-row:1;width:auto;padding:0;min-width:0}
-.hero h1{font-size:clamp(64px,7.3vw,120px);margin-top:32px}
+.hero{display:flex;align-items:center;padding:0;height:calc(100svh - 94px);min-height:660px;max-height:960px;overflow:hidden}
+.hero-content{width:61%;padding:80px 0 120px var(--gutter);min-width:0}
+.hero h1{font-size:clamp(78px,8.5vw,142px);margin-top:32px}
 .hero-description{font-size:14px;max-width:400px}
 .hero-description br{display:none}
 .hero-actions{flex-wrap:wrap;gap:16px 24px}
-.hero-photo{position:relative;inset:auto;grid-column:2;grid-row:1;aspect-ratio:3/2;width:100%;height:auto;border-radius:0;overflow:hidden}
+.hero-photo{position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%;border-radius:0;overflow:hidden}
 .hero-photo picture,.hero-photo img{width:100%;height:100%}
-.hero-photo img{object-fit:cover;object-position:center;filter:none;transform:none}
-/* Fade the photo into the page while keeping the team's faces unobscured. */
+.hero-photo img{object-fit:cover;object-position:center 30%;filter:saturate(.8) brightness(.88);transform:none}
+/* Restore the immersive photo backdrop, with a dark left fade for readable copy. */
 .hero-photo::after{background:
-  linear-gradient(90deg,var(--bg),#101310b3 3%,#10131033 10%,transparent 18%),
-  linear-gradient(270deg,var(--bg),#10131080 2%,transparent 10%),
-  linear-gradient(180deg,var(--bg),#10131080 3%,transparent 15%),
-  linear-gradient(0deg,var(--bg),#101310b3 5%,transparent 26%)}
-.hero-photo-caption{right:22px;bottom:22px;gap:5px}
+  linear-gradient(90deg,var(--bg),#101310f2 12%,#101310d9 28%,#1013108c 45%,#10131026 66%,#1013100d),
+  linear-gradient(0deg,var(--bg),#10131099 9%,transparent 33%),
+  linear-gradient(180deg,#10131066,transparent 23%)}
+.hero-photo-caption{right:var(--gutter);bottom:108px;gap:5px}
 .hero-photo-caption .eyebrow{font-size:8px}
 .hero-photo-caption>span:last-child{font-size:13px}
 .photo-corner{display:none}
@@ -109,18 +108,20 @@ dialog{width:min(610px,calc(100vw - 32px));max-height:calc(100svh - 48px);border
 .heading-entrance.is-playing .heading-ink{animation:heading-ink-in .76s cubic-bezier(.22,1,.36,1) var(--word-delay,0ms) both}
 @keyframes heading-ink-in{from{opacity:0;transform:translateX(.18em)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:1100px){
-  .hero{gap:28px;padding-top:70px;min-height:610px}
-  .hero h1{font-size:clamp(59px,7.2vw,80px)}
-  .hero-photo-caption{right:16px;bottom:16px}.hero-photo-caption>span:last-child{font-size:11px}
+  .hero{padding:0;min-height:650px}
+  .hero h1{font-size:clamp(68px,8.5vw,94px)}
+  .hero-photo-caption{right:var(--gutter);bottom:105px}.hero-photo-caption>span:last-child{font-size:12px}
   .about{gap:40px}.about-copy h2{font-size:37px}
   .purpose-statements{gap:36px}.values-grid li{padding:20px}.values-grid h4{font-size:17px}
 }
 @media(max-width:800px){
   .brand>span>span{font-size:13px}
-  .hero{grid-template-columns:1fr;gap:35px;min-height:0;padding:55px var(--gutter) 96px}
-  .hero-content{grid-column:1;grid-row:1;width:100%;padding:0}
+  .hero{display:flex;flex-direction:column;gap:0;min-height:0;height:auto;max-height:none;padding:55px 0 96px}
+  .hero-content{width:100%;padding:0 var(--gutter)}
   .hero h1{font-size:clamp(68px,12.5vw,104px)}
-  .hero-photo{grid-column:1;grid-row:2;inset:auto;height:auto;aspect-ratio:3/2;max-width:640px;margin:0 auto}
+  .hero-photo{position:relative;order:2;inset:auto;width:100%;height:auto;aspect-ratio:3/2;max-width:none;margin:35px 0 0}
+  .hero-photo img{filter:none;object-position:center}
+  .hero-photo::after{background:linear-gradient(180deg,var(--bg),#10131066 5%,transparent 20%),linear-gradient(0deg,var(--bg),#10131099 7%,transparent 30%),linear-gradient(90deg,#10131080,transparent 12%,transparent 92%,#10131080)}
   .hero-photo-caption{right:20px;bottom:20px}
   .hero-photo-caption>span:last-child{font-size:13px}
   .hero-foot{bottom:24px}
@@ -132,11 +133,11 @@ dialog{width:min(610px,calc(100vw - 32px));max-height:calc(100svh - 48px);border
 }
 @media(max-width:480px){
   .brand>span>span{font-size:12px}
-  .hero{padding-top:43px;padding-bottom:90px;gap:32px}
+  .hero{padding-top:43px;padding-bottom:90px;gap:0}
   .hero h1{font-size:clamp(58px,16.3vw,78px);margin-top:28px;margin-bottom:24px}
   .hero-description{font-size:13px;max-width:320px}
   .hero-actions{gap:14px;margin-top:25px}
-  .hero-photo{width:calc(100% + 48px);max-width:none;margin-left:-24px;border-radius:0}
+  .hero-photo{width:100%;max-width:none;margin:32px 0 0;border-radius:0}
   .hero-photo-caption{right:15px;bottom:14px}
   .hero-photo-caption .eyebrow{font-size:6px}.hero-photo-caption>span:last-child{font-size:10px}
   .service-card{padding:22px 24px 25px;min-height:0}
