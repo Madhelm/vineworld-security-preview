@@ -3,6 +3,47 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Radish reference: words fade in from 0.18em to the right, over 760ms,
+  // with 65ms between words and a 180ms offset for each explicit line.
+  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+    const headingObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-playing');
+        headingObserver.unobserve(entry.target);
+      }
+    }), { threshold: .18, rootMargin: '0px 0px -7% 0px' });
+    $$('main h1, main h2').forEach(heading => {
+      const label = heading.innerText.replace(/\s+/g, ' ').trim();
+      let line = 0, word = 0;
+      const split = element => {
+        [...element.childNodes].forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const fragment = document.createDocumentFragment();
+            node.textContent.split(/(\s+)/).forEach(token => {
+              if (!token) return;
+              if (/^\s+$/.test(token)) { fragment.append(document.createTextNode(token)); return; }
+              const wrapper = document.createElement('span');
+              const ink = document.createElement('span');
+              wrapper.className = 'heading-word';
+              wrapper.setAttribute('aria-hidden', 'true');
+              ink.className = 'heading-ink';
+              ink.textContent = token;
+              ink.style.setProperty('--word-delay', `${line * 180 + word++ * 65}ms`);
+              wrapper.append(ink);
+              fragment.append(wrapper);
+            });
+            node.replaceWith(fragment);
+          } else if (node.nodeName === 'BR') { line++; word = 0; }
+          else if (node.nodeType === Node.ELEMENT_NODE) split(node);
+        });
+      };
+      split(heading);
+      heading.setAttribute('aria-label', label);
+      heading.classList.remove('reveal', 'is-visible');
+      heading.classList.add('heading-entrance');
+      headingObserver.observe(heading);
+    });
+  }
   if (!reduceMotion.matches && 'IntersectionObserver' in window) {
     document.body.classList.add('js-motion');
     const reveals = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -21,25 +62,6 @@
   document.addEventListener('click', event => { if (!mobileNav.hidden && !$('.header').contains(event.target)) setMenu(false); });
   window.matchMedia('(min-width: 801px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
 
-  // Animate illustrative scenes only while visible. All motion also honors the pause control and OS preference.
-  if ('IntersectionObserver' in window) {
-    const scenes = new IntersectionObserver(entries => entries.forEach(entry => {
-      entry.target.classList.toggle('scene-active', entry.isIntersecting);
-    }), { threshold: .15 });
-    $$('.iso-scene').forEach(scene => scenes.observe(scene));
-  } else {
-    $$('.iso-scene').forEach(scene => scene.classList.add('scene-active'));
-  }
-  document.addEventListener('visibilitychange', () => document.body.classList.toggle('page-hidden', document.hidden));
-
-  const motionButton = $('.motion-toggle');
-  motionButton.addEventListener('click', () => {
-    const paused = motionButton.getAttribute('aria-pressed') !== 'true';
-    motionButton.setAttribute('aria-pressed', String(paused));
-    $('.motion-label').textContent = paused ? 'Resume motion' : 'Pause motion';
-    $('.pause-symbol').textContent = paused ? '▷' : 'Ⅱ';
-    document.body.classList.toggle('motion-paused', paused);
-  });
   if ('IntersectionObserver' in window) {
     const cards = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) $$('.service-pagination span').forEach((span, i) => span.classList.toggle('active', i === Number(entry.target.dataset.card)));
@@ -83,6 +105,22 @@
     $('#detail-kicker').textContent = data.kicker;
     $('#detail-title').textContent = data.title;
     $('#detail-description').textContent = data.intro;
+    const media = $('#detail-media');
+    const photo = $('#detail-photo');
+    const placeholder = $('.detail-placeholder');
+    media.hidden = !data.selection;
+    const isPatrol = data.selection === 'Mobile patrols';
+    photo.hidden = !isPatrol;
+    placeholder.hidden = isPatrol;
+    if (isPatrol) {
+      photo.src = './assets/photos/mobile-patrol-1280.webp';
+      photo.alt = 'Security officer using a radio beside a VINEWORLD Security Services mobile patrol vehicle.';
+    } else {
+      photo.removeAttribute('src');
+      const label = data.selection || 'Service image';
+      $('.placeholder-label', placeholder).textContent = label;
+      placeholder.setAttribute('aria-label', `${label}: photograph to follow`);
+    }
     $('#detail-list').replaceChildren(...data.points.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
     detailConsult.hidden = false;
     detailConsult.textContent = 'Let’s discuss your needs ↗';
@@ -119,8 +157,9 @@
     const title = $('#industry-title');
     title.replaceChildren(document.createTextNode(data.title[0]), document.createElement('br'), document.createTextNode(data.title[1]));
     $('#industry-description').textContent = data.description;
-    $('#industry-symbol path').setAttribute('d', data.path);
-    $('.industry-art-label').textContent = data.label;
+    const placeholder = $('.industry-placeholder');
+    $('.placeholder-label', placeholder).textContent = data.selection;
+    placeholder.setAttribute('aria-label', `${data.selection}: photograph to follow`);
     const cta = $('#industry-cta');
     cta.firstChild.textContent = data.cta + ' ';
     cta.dataset.consult = data.selection;
