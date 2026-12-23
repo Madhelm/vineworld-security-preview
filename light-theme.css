@@ -1,0 +1,145 @@
+/* Client direction: white surfaces, readable type, and a text-only wordmark. */
+:root{--bg:#fff;--panel:#f6f8f6;--text:#18271e;--muted:#4b5a50;--accent:#245b38;--line:#d6dfd8;color-scheme:light}
+::selection{background:#dceccd;color:#17271d}
+body{background:#fff;color:var(--text)}
+.eyebrow{font-size:11px;letter-spacing:.08em}
+.header{background:#fff;border-color:var(--line)}
+.brand{gap:0}
+.brand strong{font-size:24px;font-weight:750;letter-spacing:.015em}
+.brand>span>span{font-size:15px;font-weight:700;color:var(--text)}
+.desktop-nav a,.header-contact{color:#233a2b;font-size:14px}
+.desktop-nav a:hover,.header-contact:hover{color:var(--accent)}
+.status-dot{background:var(--accent);box-shadow:none}
+.hero-photo img{filter:none}
+.hero-photo::after{background:linear-gradient(90deg,#fff 0%,#fffffff7 15%,#ffffffe0 32%,#ffffff99 47%,#ffffff1a 68%,transparent),linear-gradient(0deg,#fff,#ffffffb3 8%,transparent 31%)}
+.hero h1>span:not(.heading-word){color:var(--accent)}
+.hero-description{color:#293c30;font-size:16px;max-width:420px;line-height:1.7}
+.hero-actions .text-link{color:#243d2d;font-size:13px}
+.hero-foot p,.hero-foot p span,.scroll-cue{color:#354b3b}
+.hero-foot p{font-size:12px}
+.hero-photo-caption{color:#1d3426;background:#fffffff0;padding:12px 16px;border:1px solid #ffffff80;border-radius:3px;bottom:104px}
+.hero-photo-caption .eyebrow{color:#334c3d;font-size:9px}
+.hero-photo-caption>span:last-child{font-size:14px}
+.button-light{background:var(--accent);color:#fff}
+.button-light:hover{background:#193f27;color:#fff}
+.button{font-size:14px;min-height:54px}
+.text-link{font-size:14px}
+.trust-strip{background:#fff}
+.trust-strip>div{font-size:13px}
+.trust-number,.trust-symbol{color:var(--accent)}
+.trust-mark{stroke:var(--accent)}
+.trust-strip a{color:#334c3d}
+.promise-bottom p,.promise-bottom p:first-child{color:var(--muted);font-size:16px;line-height:1.75}
+.service-intro>p:not(.eyebrow){font-size:16px;line-height:1.7;max-width:320px}
+.service-intro>.text-link{color:var(--accent)}
+.service-pagination{color:#56645b}
+.service-pagination span{border-color:var(--line)}
+.service-pagination span.active{color:var(--accent);border-color:var(--accent)}
+.service-card,.service-card:nth-child(2),.service-card:nth-child(3){background:#fff;color:var(--text);border-color:#cfdad2;box-shadow:none}
+.card-top .eyebrow{color:#425c4b;font-size:10px}
+.card-asterisk{color:var(--accent)}
+.card-content h3{color:var(--text)}
+.card-content>p{color:var(--muted);font-size:15px;line-height:1.75;max-width:480px}
+.card-bottom>span{color:#4b6153;font-size:10px}
+.circle-button{color:var(--accent);border-color:#759180}
+.circle-button:hover{background:var(--accent);color:#fff}
+.service-photo{background:#f3f6f3}
+.specialist-list>button{font-size:18px}
+.row-number{color:var(--muted)}
+.industries{background:#fff;color:var(--text);border-top:1px solid var(--line);border-bottom:1px solid var(--line);--accent:#245b38;--line:#d6dfd8}
+.section-heading>p:not(.eyebrow){font-size:16px;opacity:1;color:var(--muted)}
+.industry-layout{align-items:start}
+.industry-tabs{border-color:var(--line)}
+.industry-tabs>button{font-size:16px;color:#334a3c;border-color:var(--line);padding:22px 16px}
+.industry-tabs>button[aria-selected="true"]{background:#f0f5ef;color:#193f27;padding-left:16px;box-shadow:inset 3px 0 var(--accent)}
+.industry-panel{background:#fff;border:1px solid var(--line)}
+.industry-copy{padding:36px}
+.industry-copy .eyebrow{color:var(--accent);font-size:11px}
+.industry-copy h3{font-size:34px;line-height:1.15;margin-top:16px}
+.industry-copy>p{font-size:16px;line-height:1.75;color:var(--muted);max-width:none;margin-top:22px}
+.industry-copy>.text-link{color:var(--accent);margin-top:26px;font-weight:500}
+.healthcare-details{color:var(--muted);font-size:16px;line-height:1.75}
+.healthcare-details p{margin-top:24px;line-height:1.75}
+.healthcare-details ul{list-style:disc;margin:16px 0 28px;padding-left:22px}
+.healthcare-details li{padding-left:5px;margin:12px 0;line-height:1.65}
+.healthcare-details li::marker{color:var(--accent)}
+.healthcare-details h4{font-size:28px;font-weight:500;line-height:1.2;letter-spacing:-.035em;color:var(--text);margin:40px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+.photo-placeholder,.industry-photo>.photo-placeholder{background:#f1f5f0;color:#324a3b}
+.placeholder-frame{border-color:#cdd9ce}
+.placeholder-note{color:#4b6353;font-size:10px}
+.step-top{color:#496452}
+.step>p{font-size:16px;line-height:1.75;max-width:360px}
+.about-copy>p:not(.eyebrow){font-size:16px;line-height:1.8}
+.about-detail{color:#3c5947;font-size:11px}
+.about-photo figcaption{color:#fff}
+.about-photo figcaption .eyebrow{color:#edf6e9;font-size:10px}
+.training-details summary{font-size:15px}
+.training-details p{font-size:15px;line-height:1.75}
+.purpose-statements article{border-color:#7c9d84}
+.purpose-statements .eyebrow{color:var(--accent)}
+.purpose-statements h3 span{color:#47634f}
+.values-heading p{font-size:15px}
+.value-number{color:#4f6a57;font-size:11px}
+.values-grid small{font-size:14px}
+.faq-list summary{font-size:16px}
+.faq-list p{font-size:15px;line-height:1.75}
+.contact{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.contact-top,.contact-phone .eyebrow{color:#48624f}
+.contact-top>.eyebrow:last-child{font-size:10px}
+.contact h2 span{color:inherit}
+.contact h2>span:not(.heading-word){color:var(--accent)}
+.availability{color:var(--accent)}
+.footer-main>div:first-child>p,.footer-address{font-size:14px}
+.footer-links,.footer-connect{font-size:14px}
+.footer-main .eyebrow{font-size:11px;color:#506959}
+.footer-bottom{font-size:11px;color:#4a6052}
+dialog{background:#fff;color:var(--text);border-color:#bdcfc1;box-shadow:0 25px 100px #172b2438}
+dialog::backdrop{background:#0f25176b;backdrop-filter:blur(6px)}
+.dialog-close{background:#fff;color:#233e2d;border-color:#859e8c}
+.dialog-close:hover{background:#e9f1e8}
+.dialog-inner>.eyebrow{font-size:11px;color:var(--accent)}
+.dialog-inner>p:not(.eyebrow),#enquiry-ready>p{font-size:15px;color:var(--muted);line-height:1.75}
+.dialog-inner>p a,.dialog-inner #detail-description a{color:var(--accent)}
+.dialog-inner li{color:#3a5143;font-size:15px}
+.dialog-inner li:before{color:var(--accent)}
+form label{color:#243e2d;font-size:14px}
+form label>span{color:#53675b}
+input,textarea,select{background:#fff;border-color:#859e8c;color:#182c20;font-size:16px}
+input::placeholder,textarea::placeholder{color:#637569}
+.form-note{color:#4d6455;font-size:12px}
+.enquiry-preview summary{color:var(--accent)}
+.enquiry-preview pre{background:#f2f6f1;color:#263f30}
+.menu-lines{border-color:#243e2d}
+.mobile-nav:not([hidden]){background:#fff;border-color:var(--line);box-shadow:0 20px 35px #2037291a}
+.mobile-nav a.mobile-phone{color:var(--accent)}
+.credits-page p{color:var(--muted);font-size:16px}
+@media(min-width:801px){.industry-tabs{position:sticky;top:24px;max-height:calc(100svh - 48px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:1100px){.brand strong{font-size:22px}.industry-copy{padding:28px}.industry-copy h3{font-size:30px}}
+@media(max-width:800px){
+  .brand strong{font-size:22px}.brand>span>span{font-size:14px}
+  .hero-photo::after{background:linear-gradient(180deg,#fff,#ffffff66 5%,transparent 20%),linear-gradient(0deg,#fff,#ffffff99 7%,transparent 30%)}
+  .hero-description{font-size:16px;max-width:440px}
+  .hero-photo-caption{bottom:22px;right:20px;padding:9px 12px}
+  .hero-photo-caption .eyebrow{font-size:8px}.hero-photo-caption>span:last-child{font-size:12px}
+  .industry-tabs>button{padding:16px 10px}.industry-tabs>button[aria-selected="true"]{padding-left:10px}
+  .industry-copy{padding:28px}.healthcare-details h4{font-size:26px}
+}
+@media(max-width:480px){
+  .brand strong{font-size:20px}.brand>span>span{font-size:13px}
+  .hero-description{font-size:15px;max-width:none}.hero-foot p{font-size:11px}
+  .hero-photo-caption{right:16px;bottom:15px;padding:7px 10px}
+  .hero-photo-caption .eyebrow{font-size:7px}.hero-photo-caption>span:last-child{font-size:11px}
+  .promise-bottom p,.service-intro>p:not(.eyebrow),.card-content>p,.step>p{font-size:15px}
+  .industry-tabs>button{font-size:14px}
+  .industry-copy{padding:24px}.industry-copy h3{font-size:29px}
+  .industry-copy>p,.healthcare-details{font-size:16px}
+  .about-copy>p:not(.eyebrow){font-size:15px}
+  .card-top .eyebrow{font-size:9px}.card-bottom>span{font-size:9px}
+  .contact-top>.eyebrow{font-size:10px}.footer-bottom{line-height:1.7}
+}
+@media print{body{background:#fff;color:#000}.industry-tabs{position:static}}
+.hero .eyebrow{font-size:11px}
+.hero-photo-caption .eyebrow{font-size:9px}
+.hero-actions>.button,.contact-bottom>.button,.dialog-inner .button{font-size:14px}
+.footer-connect>a{font-size:14px}
+@media(max-width:480px){.hero .eyebrow{font-size:10px}.hero-photo-caption .eyebrow{font-size:7px}}

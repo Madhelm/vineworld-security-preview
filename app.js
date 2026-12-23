@@ -110,7 +110,8 @@
     const placeholder = $('.detail-placeholder');
     media.hidden = !data.selection;
     const servicePhotos = {
-      'On-site security': { name: 'on-site-security', alt: 'On-site security team reviewing a clipboard together outside a building entrance.' },
+      'Event security': { name: 'event-security', alt: 'Event security officers welcoming guests and checking admission at a corporate gathering.' },
+      'On-site security': { name: 'on-site-welcome-cropped', alt: 'Security officer welcoming a visitor at a reception desk.' },
       'Mobile patrols': { name: 'mobile-patrol-cropped', alt: 'Security officer using a radio beside a VINEWORLD Security Services mobile patrol vehicle.' },
       'Executive protection': { name: 'executive-protection', alt: 'Executive protection team in business attire beside a black vehicle outside a modern building.' }
     };
@@ -149,10 +150,12 @@
   $$('[data-consult]').forEach(button => button.addEventListener('click', () => openConsult(button.dataset.consult, button)));
 
   const industries = {
-    healthcare: { photo: { name: 'healthcare', width: 480, alt: 'Two security officers in blue shirts and security vests at a hospital entrance.' }, kicker: 'A safer space for care', title: ['Protecting people.', 'Supporting healing.'], description: 'A calm, compassionate presence for patients, visitors and staff. Access control, de-escalation and security support that respects the care environment.', cta: 'Discuss your facility', selection: 'Healthcare', label: 'PEOPLE AT THE CENTER', path: 'M40 15h20v25h25v20H60v25H40V60H15V40h25Z' },
+    healthcare: { photo: { name: 'healthcare', width: 480, alt: 'Two security officers in blue shirts and security vests at a hospital entrance.' }, kicker: 'Healthcare', title: ['The VINEWORLD Difference in Healthcare Security Protection'], description: 'Healthcare facilities present unique security challenges that require specialized training, constant vigilance, and a patient-centered approach. Unlike traditional commercial properties, hospitals and healthcare campuses operate 24 hours a day, 365 days a year, serving diverse populations in constantly changing environments.', cta: 'Discuss your facility', selection: 'Healthcare', label: 'PEOPLE AT THE CENTER', path: 'M40 15h20v25h25v20H60v25H40V60H15V40h25Z' },
     commercial: { kicker: 'A place to work. A place to belong.', title: ['Welcoming spaces.', 'Watchful protection.'], description: 'Security for offices, business parks and residential communities. Professional officers who protect property while supporting tenants, residents and visitors.', cta: 'Discuss your property', selection: 'Commercial & residential', label: 'EVERYDAY PEACE OF MIND', path: 'M20 85V20h40v65M60 40h20v45M12 85h76M30 30h20M30 45h20M30 60h20M35 85V70h10v15M68 50h4m-4 15h4' },
     retail: { kicker: 'Confidence in every interaction', title: ['Protect your business.', 'Welcome your guests.'], description: 'A professional, approachable presence for shops, luxury retail and hospitality. Asset protection and access control that respect the experience you create.', cta: 'Discuss your business', selection: 'Retail & hospitality', label: 'SERVICE MEETS SECURITY', path: 'M20 35h60v50H20ZM35 35V25a15 15 0 0 1 30 0v10M20 48h60M42 85V65h16v20' },
     logistics: { kicker: 'Keep your operation moving', title: ['Critical assets.', 'Considered protection.'], description: 'Site security for warehouses, ports, data centers, manufacturing and energy facilities. Control access, monitor perimeters and support operational continuity.', cta: 'Discuss your operation', selection: 'Logistics & infrastructure', label: 'CONNECTED OPERATIONS', path: 'm15 30 35-20 35 20v40L50 90 15 70ZM15 30l35 20 35-20M50 50v40M32 20l35 20v20' },
+    dealership: { photo: { name: 'auto-dealership', alt: 'Security officers patrolling the gate and vehicle lot at an auto dealership.' }, kicker: 'Auto dealership security', title: ['Protect your inventory.', 'Welcome your customers.'], description: 'A visible security presence for showrooms, service areas and vehicle lots. Site patrols, access control and after-hours coverage shaped around your dealership.', cta: 'Discuss your dealership', selection: 'Auto dealership security' },
+    datacenter: { photo: { name: 'data-center', alt: 'Security officers checking access to a data center with server racks and a biometric reader.' }, kicker: 'Data center security', title: ['Secure access.', 'Protected infrastructure.'], description: 'Physical security for data centers and critical IT facilities. Access control, visitor verification and patrols help safeguard your people, equipment and operations.', cta: 'Discuss your data center', selection: 'Data center security' },
     education: { photo: { name: 'education', alt: 'Security officers speaking with a staff member outside an educational campus building.' }, kicker: 'Room to learn and thrive', title: ['Safer campuses.', 'Stronger communities.'], description: 'An attentive, approachable presence for schools and educational facilities. Visitor management, campus patrols and event support aligned with your community.', cta: 'Discuss your campus', selection: 'Education', label: 'PROTECTING POSSIBILITY', path: 'm10 35 40-20 40 20-40 20ZM25 44v25q25 20 50 0V44M90 35v38M85 80h10' },
     government: { kicker: 'A responsibility we understand', title: ['Public trust.', 'Professional standards.'], description: 'Security support for public facilities and financial institutions. Thoughtful access control, visible deterrence and coverage shaped around your operational requirements.', cta: 'Discuss your requirements', selection: 'Government & financial', label: 'ACCOUNTABILITY IN ACTION', path: 'm10 30 40-20 40 20ZM20 35v40m20-40v40m20-40v40m20-40v40M10 80h80M5 90h90' }
   };
@@ -164,7 +167,8 @@
     panel.setAttribute('aria-labelledby', tab.id);
     $('#industry-kicker').textContent = data.kicker;
     const title = $('#industry-title');
-    title.replaceChildren(document.createTextNode(data.title[0]), document.createElement('br'), document.createTextNode(data.title[1]));
+    title.replaceChildren(...data.title.flatMap((line, index) => index ? [document.createElement('br'), document.createTextNode(line)] : [document.createTextNode(line)]));
+    $('#healthcare-details').hidden = tab.dataset.industry !== 'healthcare';
     $('#industry-description').textContent = data.description;
     const placeholder = $('.industry-placeholder');
     const photo = $('#industry-image');
@@ -194,6 +198,9 @@
     panel.classList.remove('switching');
     requestAnimationFrame(() => panel.classList.add('switching'));
     if (focus) tab.focus();
+    if (panel.getBoundingClientRect().top < -100) {
+      panel.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
   }
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => selectIndustry(tab));
