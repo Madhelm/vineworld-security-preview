@@ -68,12 +68,6 @@
   document.addEventListener('click', event => { if (!mobileNav.hidden && !$('.header').contains(event.target)) setMenu(false); });
   window.matchMedia('(min-width: 801px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
 
-  if ('IntersectionObserver' in window) {
-    const cards = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) $$('.service-pagination span').forEach((span, i) => span.classList.toggle('active', i === Number(entry.target.dataset.card)));
-    }), { rootMargin: '-10% 0px -45% 0px', threshold: .1 });
-    $$('.service-card').forEach(card => cards.observe(card));
-  }
 
   const services = {
     onsite: { title: 'On-site security', kicker: 'Presence that reassures', intro: 'Professional armed and unarmed officers who become a familiar, dependable part of your environment. We build coverage around your location, operating hours and priorities.', points: ['Access control and visitor management', 'Interior, exterior and perimeter patrols', 'Lobby and reception security', 'Incident reporting and emergency response support'], selection: 'On-site security' },
@@ -259,12 +253,6 @@
     }
   });
 
-  $('[data-careers]').addEventListener('click', event => {
-    fillDetails({ kicker: 'Purpose. Professionalism. People.', title: 'Build a career that matters', intro: 'Interested in joining VINEWORLD Security Services? We welcome enquiries from service-minded security professionals. Contact us about current opportunities and the qualifications for each role.', points: ['On-site armed and unarmed officers', 'Mobile patrol and healthcare security', 'Executive protection and event security', 'A commitment to integrity, communication and ongoing learning'] });
-    detailConsult.textContent = 'Email about opportunities ↗';
-    detailConsult.onclick = () => { window.location.href = 'mailto:vineworld78@gmail.com?subject=Career%20enquiry'; };
-    openDialog(detailDialog, event.currentTarget);
-  });
   $('[data-privacy]').addEventListener('click', event => {
     fillDetails({ kicker: 'Your information', title: 'A clear, simple enquiry', intro: 'The enquiry builder prepares an email on your device. Your details are not submitted through this website. You decide whether to send the email using your own email provider.', points: ['This website does not use analytics or advertising trackers.', 'The enquiry builder does not store your details in browser storage.', 'If you email or call us, your email or phone provider processes that communication.'] });
     detailConsult.hidden = true;

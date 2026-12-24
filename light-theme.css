@@ -37,7 +37,7 @@ body{background:#fff;color:var(--text)}
 .service-pagination span.active{color:var(--accent);border-color:var(--accent)}
 .service-card,.service-card:nth-child(2),.service-card:nth-child(3){background:#fff;color:var(--text);border-color:#cfdad2;box-shadow:none}
 .card-top .eyebrow{color:#425c4b;font-size:10px}
-.card-asterisk{color:var(--accent)}
+
 .card-content h3{color:var(--text)}
 .card-content>p{color:var(--muted);font-size:15px;line-height:1.75;max-width:480px}
 .card-bottom>span{color:#4b6153;font-size:10px}
@@ -220,4 +220,21 @@ input::placeholder,textarea::placeholder{color:#637569}
   .article-contents,.article-enquiry,.article-hero .text-link,.breadcrumb{display:none!important}
   .article-layout,.article-hero{display:block;padding:20px}.article-photo{max-width:320px;margin:24px 0}
   .article-section{break-inside:auto}.article-body h2,.article-body h3{break-after:avoid}
+}
+
+.careers-hero{grid-template-columns:1.25fr 1fr;gap:80px;padding-top:52px;padding-bottom:65px}
+.careers-hero .eyebrow{color:var(--accent);margin-bottom:22px}
+.careers-hero h1{font-size:clamp(42px,4.6vw,70px);max-width:700px}
+.careers-hero .article-subtitle{margin:0;font-size:clamp(26px,3vw,42px);max-width:470px}
+.careers-content{padding-top:60px;padding-bottom:90px}
+.careers-content .article-body{max-width:740px;margin:auto}
+.careers-enquiry>a.button{color:#fff;padding:16px 22px;font-size:14px;min-height:54px}
+.careers-enquiry .careers-email{font:14px/1.6 var(--font);color:var(--muted);overflow-wrap:anywhere}
+.values-grid li{display:flex;align-items:center;min-height:112px}
+.values-grid h4{margin:0}
+.step h3{margin-top:0}
+@media(max-width:800px){
+  .careers-hero{grid-template-columns:1fr;gap:28px;padding-top:30px;padding-bottom:40px}
+  .careers-hero .article-subtitle{max-width:600px}
+  .careers-content{padding-top:38px;padding-bottom:60px}
 }
